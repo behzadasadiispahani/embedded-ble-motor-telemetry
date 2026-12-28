@@ -58,8 +58,8 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 
 ### Hardware & UI Preview
 ![Schematic](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Schematic.png)
-![PCB Layout](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Top.png)(https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Bottom.png)
-![Android UI](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Flight%20View.png)(https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Config.png)
+![PCB Layout](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Top.png) ![](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Bottom.png)
+![Android UI](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Flight%20View.png) ![](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Config.png)
 
 📱 Android Application (Android/)
 
