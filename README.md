@@ -82,7 +82,7 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
       <b>3. Android Control App (IMU HUD & Telemetry)</b>
     </td>
     <td align="center" width="50%">
-      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Doc/Oscilloscope%20Signal%20Integrity.mp4" alt="10kHz PWM Oscilloscope" width="100%"/><br/>
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Doc/Oscilloscope%20Signal%20Integrity.png" alt="10kHz PWM Oscilloscope" width="100%"/><br/>
       <b>4. 10 kHz Hardware PWM Verification (100 µs Period)</b>
     </td>
   </tr>
