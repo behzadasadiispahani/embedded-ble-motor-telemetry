@@ -55,11 +55,38 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 • Motor Driver Stage: Dual low-side MOSFET drivers (QL, QR) with gate resistors, current-sense shunt resistors (RSR, RSL), and RC low-pass filters.
 • Power & Protection: Integrated 1S LiPo charger (U5), AMS1117-3.3 LDO regulator, resettable fuse (F1), and reverse-polarity MOSFET protection (QP).
 
+## 📸 Hardware, UI & Verification Gallery
 
-### Hardware & UI Preview
-![Schematic](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Schematic.png)
-![PCB Layout](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Top.png) ![](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Bottom.png)
-![Android UI](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Flight%20View.png) ![](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Config.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Schematic.png" alt="Circuit Schematic" width="100%"/><br/>
+      <b>1. Circuit Schematic (PIC16F1829 & Power Stage)</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Top.png" alt="PCB Top Layer" width="100%"/><br/>
+      <b>2. Custom 2-Layer PCB Layout (Top View)</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Bottom.png" alt="PCB Top Layer" width="100%"/><br/>
+      <b>2. Custom 2-Layer PCB Layout (Top View)</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Flight%20View.png" alt="Android Flight HUD" width="60%"/><br/>
+      <b>3. Android Control App (IMU HUD & Telemetry)</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Config.png" alt="Android Flight HUD" width="60%"/><br/>
+      <b>3. Android Control App (IMU HUD & Telemetry)</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Doc/Oscilloscope%20Signal%20Integrity.mp4" alt="10kHz PWM Oscilloscope" width="100%"/><br/>
+      <b>4. 10 kHz Hardware PWM Verification (100 µs Period)</b>
+    </td>
+  </tr>
+</table>
 
 📱 Android Application (Android/)
 
