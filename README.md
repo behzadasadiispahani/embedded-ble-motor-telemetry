@@ -1,15 +1,16 @@
-# Wireless Dual Coreless Motor Controller & Telemetry System (PIC16F1829 / Android / Bluetooth)
+# Wireless Dual Coreless Motor Controller & Telemetry System
 
-[![MCU](https://shields.io)]()
-[![Language](https://shields.io)]()
-[![App](https://shields.io)]()
-[![PWM](https://shields.io)]()
-[![Hardware](https://shields.io)]()
+![MCU](https://shields.io)
+![Language](https://shields.io)
+![App](https://shields.io)
+![PWM](https://shields.io)
+![Hardware](https://shields.io)
 
 ## 📋 Overview
-An end-to-end, safety-critical embedded control system designed to drive and monitor dual high-speed coreless DC motors (up to 40,000 RPM) wirelessly via Bluetooth. The architecture combines bare-metal C firmware on a **Microchip PIC16F1829** microcontroller, a custom compact 2-layer PCB (`V0310HC`), and a real-time **Android Flight/Motion Control Application** featuring IMU sensor fusion and bidirectional binary telemetry.
 
-> **Repository Disclaimer:** *To respect intellectual property and proprietary constraints, this repository contains curated and sanitized firmware/software excerpts alongside hardware schematics, PCB layouts, and oscilloscope verification media demonstrating the core system engineering.*
+An end-to-end embedded control and telemetry platform built to drive dual high-speed coreless DC motors (up to 40,000 RPM) over Bluetooth. The project integrates bare-metal C firmware on a **Microchip PIC16F1829** MCU, a custom compact 2-layer PCB (`V0310HC`), and a real-time **Android Flight/Motion Control Application** featuring 3D IMU sensor fusion and bidirectional binary communication.
+
+> **Repository Note:** *To protect proprietary designs, this repository provides curated and sanitized firmware/software excerpts alongside hardware schematics, PCB layouts, and oscilloscope verification media.*
 
 ---
 
@@ -28,44 +29,53 @@ An end-to-end, safety-critical embedded control system designed to drive and mon
 ```
 
 
-💻 Embedded Firmware Highlights (PIC16F1829 Bare-Metal C)
+💻 Embedded Firmware (Firmware/)
 
-Written in C (MPLAB XC8) with direct register-level peripheral configuration and zero RTOS overhead:
-• Deterministic Timing & Dual PWM Generation:
-	• System clock configured at 32 MHz (INTOSC + PLL, $F_{CY} = 8\text{ MHz}$).
-	• 10 kHz Hardware PWM generated via ECCP1 and ECCP2 driven by Timer 2 ($PR2 = 199$, Prescaler $1:4$), providing smooth, low-loss speed control for low-inductance coreless motors.
-	• 100 µs Periodic Interrupt (Timer 4) acting as the deterministic system time-base for packet parsing, watchdog servicing, and communication timeout tracking.
-• Precision Analog Sensing & Telemetry (ADC + FVR):
-	• Uses the internal 2.048V Fixed Voltage Reference (FVR) as ADC VREF+ to ensure accurate voltage and current measurements independent of battery voltage sag.
-	• Round-robin state machine sampling 5 channels: Battery Voltage (VBT), Left/Right Motor Shunt Currents (MotorVoltageL/R), On-Chip Silicon Temperature Indicator, and FVR calibration.
-• Fault Tolerance & Safety Mechanisms:
-	• Hardware Watchdog Timer (WDT): Enabled and serviced every $200\text{ ms}$ to recover from EMI-induced execution hangs.
-	• Fail-Safe Blackout Mode: Automatically shuts down motor PWM outputs if valid RF packets cease for a defined timeout window or upon critical low-battery/over-current thresholds.
-	• UART Error Auto-Recovery: Interrupt Service Routine (ISR) actively detects and clears EUSART Overrun (OERR) and Framing (FERR) errors on the fly.
-	• Automated Bluetooth Configuration: Includes an AT-command driver (BT_HC05.c) controlling hardware KEY and RST lines to programmatically configure baud rate (38400 bps) and operating modes.
-• Hardware Abstraction: Compile-time conditional directives (P_CHANNEL_MOSFET_IS_USED / N_CHANNEL_MOSFET_IS_USED) to invert PWM duty-cycle logic seamlessly across different power-stage topologies.
+Developed in bare-metal C (MPLAB XC8) with direct register-level peripheral control and zero RTOS overhead:
+• Deterministic Timing & Dual PWM:
+	• Configured internal oscillator with PLL at 32 MHz ($F_{CY} = 8\text{ MHz}$).
+	• 10 kHz Hardware PWM via ECCP1 and ECCP2 driven by Timer 2 ($PR2 = 199$, Prescaler $1:4$), minimizing switching losses on low-inductance coreless motors.
+	• 100 µs Periodic Interrupt (Timer 4) serving as the main time-base for packet parsing, watchdog servicing, and communication timeout counters.
+• FVR-Referenced Analog Telemetry:
+	• Uses the internal 2.048V Fixed Voltage Reference (FVR) as ADC VREF+ so voltage and shunt measurements remain accurate despite battery sag.
+	• Round-robin state machine sampling 5 analog channels: Battery Voltage (VBT), Left/Right Motor Shunt Currents (MotorVoltageL/R), On-Chip Silicon Temperature Indicator, and FVR calibration.
+• Safety & Fault Tolerance:
+	• Watchdog Timer (WDT): Enabled and cleared every $200\text{ ms}$ to recover from motor EMI disturbances.
+	• Fail-Safe Blackout: Automatically zeros motor PWM outputs upon RF packet timeout or critical low-battery/over-current conditions.
+	• UART Auto-Recovery: Interrupt Service Routine (ISR) detects and clears EUSART Overrun (OERR) and Framing (FERR) flags dynamically.
+	• Automated HC-05 Driver (BT_HC05.c): Controls hardware KEY and RST pins to configure baud rate (38400 bps) via AT commands.
+	• Power-Stage Abstraction: Compile-time macros (P_CHANNEL_MOSFET_IS_USED / N_CHANNEL_MOSFET_IS_USED) adapt PWM polarity across different MOSFET topologies.
 
-📡 Bidirectional Binary Communication Protocol
+📡 Binary Communication Protocol
 
-A lightweight, deterministic binary framing protocol over UART (38400 bps) with start/end delimiters (0xAF / 0xFA), payload length byte, and additive checksum validation:
+Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, payload length, and additive checksum verification:
 • Motor Control Frame (App $\rightarrow$ MCU):
 [0xAF] [0x04] [DutyL_H] [DutyL_L] [DutyR_H] [DutyR_L] [Checksum] [0xFA]
 • On-Demand Telemetry Queries (App $\leftrightarrow$ MCU):
-Supports single-character telemetry requests ('A': Full diagnostics including $V_{BAT}$, motor shunt readings, silicon temperature, total packet count, and packet error rate; 'B': Battery & motors; 'T': Battery only).
+	• 'A': Full diagnostics ($V_{BAT}$, motor shunt readings, silicon temperature, total received packets, and packet error rate).
+	• 'B': Battery voltage and motor shunt currents.
+	• 'T': Battery voltage only.
 
-⚙️ Hardware Specifications (PCB V0310HC)
+⚙️ Hardware Design (Hardware/)
 
-• MCU: Microchip PIC16F1829 (20-pin) with In-Circuit Serial Programming (ICSP) interface.
-• Power Stage: Dual low-side N-Channel MOSFET drivers (QL, QR) with gate resistors and low-side current-sense shunt resistors (RSR, RSL) + RC low-pass filters.
-• Power & Protection: On-board 1S LiPo charger (U5), AMS1117-3.3 LDO regulator, resettable fuse (F1), and reverse-polarity MOSFET protection (QP).
+• Microcontroller: Microchip PIC16F1829 (20-pin) with ICSP programming header.
+• Motor Driver Stage: Dual low-side MOSFET drivers (QL, QR) with gate resistors, current-sense shunt resistors (RSR, RSL), and RC low-pass filters.
+• Power & Protection: Integrated 1S LiPo charger (U5), AMS1117-3.3 LDO regulator, resettable fuse (F1), and reverse-polarity MOSFET protection (QP).
 
-📱 Android Control Application (Java)
+📱 Android Application (Android/)
 
-• IMU Sensor Fusion: Computes 3D rotation matrices (Pitch, Roll, Azimuth) from phone accelerometer/gyroscope sensors to drive an aviation-style HUD (Artificial Horizon & Compass) and differential thrust mixing.
-• Operational Safety: Requires a deliberate long-press (OnLongClickListener) with haptic vibration feedback to arm/disarm motors, monitors ACL Bluetooth state via BroadcastReceiver, and enforces configurable flight/control limits (Beginner, Intermediate, Pre-Advanced).
+• IMU Sensor Fusion: Computes 3D rotation matrices (Pitch, Roll, Azimuth) from accelerometer/gyroscope data to render an aviation HUD (Artificial Horizon & Compass) and differential thrust mixing.
+• Safety & Control Modes: Long-press arming (OnLongClickListener) with haptic feedback, ACL Bluetooth monitoring (BroadcastReceiver), and configurable throttle/tilt profiles (Beginner, Intermediate, Pre-Advanced).
 
-🧪 Verification & Testing
+🧪 Verification & Media (Doc/)
 
-1. Oscilloscope Signal Verification: Validated 10 kHz PWM period ($100\ \mu\text{s}$) and duty-cycle linearity across 0%–100% throttle inputs using a UNI-T UTD2102CEX 100MHz Digital Storage Oscilloscope.
-2. Closed-Loop Rig Testing: Verified wireless differential motor thrust, IMU tilt responsiveness, and fail-safe shutdown on a dual-propeller test platform.
+1. Oscilloscope Signal Integrity: Verified 10 kHz PWM period ($100\ \mu\text{s}$) and duty-cycle linearity across 0%–100% throttle inputs on a UNI-T UTD2102CEX 100MHz Digital Storage Oscilloscope.
+2. Closed-Loop Rig Testing: Validated wireless differential thrust, IMU tilt response, and fail-safe shutdown on a dual-propeller test rig.
+
+
+```markdown
+### Hardware & UI Preview
+![Schematic](Hardware/نام-فایل-شماتیک.png)
+![PCB Layout](Hardware/نام-فایل-پی-سی-بی.png)
+![Android UI](Doc/نام-فایل-اسکرین-شات.png)
 
