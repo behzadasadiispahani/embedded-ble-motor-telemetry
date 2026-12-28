@@ -81,10 +81,7 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
       <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Config.png" alt="Android Flight HUD" width="60%"/><br/>
       <b>3. Android Control App (IMU HUD & Telemetry)</b>
     </td>
-    <td align="center" width="30
-
-
-%">
+    <td align="center" width="30%">
       <img src="https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Doc/Oscilloscope%20Signal%20Integrity.png" alt="10kHz PWM Oscilloscope" width="100%"/><br/>
       <b>4. 10 kHz Hardware PWM Verification (100 µs Period)</b>
     </td>
@@ -101,8 +98,11 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 1. Oscilloscope Signal Integrity: Verified 10 kHz PWM period ($100\ \mu\text{s}$) and duty-cycle linearity across 0%–100% throttle inputs on a UNI-T UTD2102CEX 100MHz Digital Storage Oscilloscope.
 2. Closed-Loop Rig Testing: Validated wireless differential thrust, IMU tilt response, and fail-safe shutdown on a dual-propeller test rig.
 
-https://github.com/user-attachments/assets/c016dad9-1ab3-4e4c-92f5-8e7c0dc01c56
-https://github.com/user-attachments/assets/455feb7f-1f3a-4f2b-9909-fdadd21b4fad
+---
+https://github.com/user-attachments/assets/5362ef8d-a097-4835-ac67-a8e11d6838ce
+---
+https://github.com/user-attachments/assets/76b6e6bf-a10c-4a06-81cc-e4d71a3b6d9b
+---
 
 
 
