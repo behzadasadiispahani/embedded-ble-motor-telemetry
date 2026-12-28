@@ -1,9 +1,3 @@
-![MCU](https://shields.io)
-![Language](https://shields.io)
-![App](https://shields.io)
-![PWM](https://shields.io)
-![Hardware](https://shields.io)
-
 # Wireless Dual Coreless Motor Controller & Telemetry System
 
 ## 📋 Overview
@@ -27,7 +21,6 @@ An end-to-end embedded control and telemetry platform built to drive dual high-s
 | - Haptic Arming & Fail-Safe       |                                            | - FVR-Referenced 10-bit ADC       |
 +-----------------------------------+                                            +-----------------------------------+
 ```
-
 
 💻 Embedded Firmware (Firmware/)
 
@@ -62,7 +55,7 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 • Motor Driver Stage: Dual low-side MOSFET drivers (QL, QR) with gate resistors, current-sense shunt resistors (RSR, RSL), and RC low-pass filters.
 • Power & Protection: Integrated 1S LiPo charger (U5), AMS1117-3.3 LDO regulator, resettable fuse (F1), and reverse-polarity MOSFET protection (QP).
 
-```markdown
+
 ### Hardware & UI Preview
 ![Schematic](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Schematic.png)
 ![PCB Layout](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Top.png)(https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Bottom.png)
@@ -73,10 +66,15 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 • IMU Sensor Fusion: Computes 3D rotation matrices (Pitch, Roll, Azimuth) from accelerometer/gyroscope data to render an aviation HUD (Artificial Horizon & Compass) and differential thrust mixing.
 • Safety & Control Modes: Long-press arming (OnLongClickListener) with haptic feedback, ACL Bluetooth monitoring (BroadcastReceiver), and configurable throttle/tilt profiles (Beginner, Intermediate, Pre-Advanced).
 
-🧪 Verification & Media (Doc/)
+🧪 Verification & Media (Doc)
 
 1. Oscilloscope Signal Integrity: Verified 10 kHz PWM period ($100\ \mu\text{s}$) and duty-cycle linearity across 0%–100% throttle inputs on a UNI-T UTD2102CEX 100MHz Digital Storage Oscilloscope.
 2. Closed-Loop Rig Testing: Validated wireless differential thrust, IMU tilt response, and fail-safe shutdown on a dual-propeller test rig.
+
+https://github.com/user-attachments/assets/455feb7f-1f3a-4f2b-9909-fdadd21b4fad
+
+
+
 
 
 
