@@ -1,10 +1,10 @@
-# Wireless Dual Coreless Motor Controller & Telemetry System
-
 ![MCU](https://shields.io)
 ![Language](https://shields.io)
 ![App](https://shields.io)
 ![PWM](https://shields.io)
 ![Hardware](https://shields.io)
+
+# Wireless Dual Coreless Motor Controller & Telemetry System
 
 ## 📋 Overview
 
@@ -62,6 +62,12 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 • Motor Driver Stage: Dual low-side MOSFET drivers (QL, QR) with gate resistors, current-sense shunt resistors (RSR, RSL), and RC low-pass filters.
 • Power & Protection: Integrated 1S LiPo charger (U5), AMS1117-3.3 LDO regulator, resettable fuse (F1), and reverse-polarity MOSFET protection (QP).
 
+```markdown
+### Hardware & UI Preview
+![Schematic](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Schematic.png)
+![PCB Layout](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Top.png)(https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Hardware/Bottom.png)
+![Android UI](https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Flight%20View.png)(https://github.com/behzadasadiispahani/embedded-ble-motor-telemetry/blob/main/Android/Config.png)
+
 📱 Android Application (Android/)
 
 • IMU Sensor Fusion: Computes 3D rotation matrices (Pitch, Roll, Azimuth) from accelerometer/gyroscope data to render an aviation HUD (Artificial Horizon & Compass) and differential thrust mixing.
@@ -73,9 +79,4 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 2. Closed-Loop Rig Testing: Validated wireless differential thrust, IMU tilt response, and fail-safe shutdown on a dual-propeller test rig.
 
 
-```markdown
-### Hardware & UI Preview
-![Schematic](Hardware/نام-فایل-شماتیک.png)
-![PCB Layout](Hardware/نام-فایل-پی-سی-بی.png)
-![Android UI](Doc/نام-فایل-اسکرین-شات.png)
 
