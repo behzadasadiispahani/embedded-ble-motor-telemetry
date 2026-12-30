@@ -22,7 +22,7 @@ An end-to-end embedded control and telemetry platform built to drive dual high-s
 +-----------------------------------+                                            +-----------------------------------+
 ```
 
-💻 Embedded Firmware (Firmware/)
+## 💻 Embedded Firmware (Firmware/)
 
 Developed in bare-metal C (MPLAB XC8) with direct register-level peripheral control and zero RTOS overhead:
 • Deterministic Timing & Dual PWM:
@@ -39,7 +39,7 @@ Developed in bare-metal C (MPLAB XC8) with direct register-level peripheral cont
 	• Automated HC-05 Driver (BT_HC05.c): Controls hardware KEY and RST pins to configure baud rate (38400 bps) via AT commands.
 	• Power-Stage Abstraction: Compile-time macros (P_CHANNEL_MOSFET_IS_USED / N_CHANNEL_MOSFET_IS_USED) adapt PWM polarity across different MOSFET topologies.
 
-📡 Binary Communication Protocol
+## 📡 Binary Communication Protocol
 
 Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, payload length, and additive checksum verification:
 • Motor Control Frame (App $\rightarrow$ MCU):
@@ -49,7 +49,7 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
 	• 'B': Battery voltage and motor shunt currents.
 	• 'T': Battery voltage only.
 
-⚙️ Hardware Design (Hardware/)
+## ⚙️ Hardware Design (Hardware/)
 
 • Microcontroller: Microchip PIC16F1829 (20-pin) with ICSP programming header.
 • Motor Driver Stage: Dual low-side MOSFET drivers (QL, QR) with gate resistors, current-sense shunt resistors (RSR, RSL), and RC low-pass filters.
@@ -88,12 +88,12 @@ Lightweight binary framing over UART (38400 bps) with 0xAF / 0xFA delimiters, pa
   </tr>
 </table>
 
-📱 Android Application (Android/)
+## 📱 Android Application (Android/)
 
 • IMU Sensor Fusion: Computes 3D rotation matrices (Pitch, Roll, Azimuth) from accelerometer/gyroscope data to render an aviation HUD (Artificial Horizon & Compass) and differential thrust mixing.
 • Safety & Control Modes: Long-press arming (OnLongClickListener) with haptic feedback, ACL Bluetooth monitoring (BroadcastReceiver), and configurable throttle/tilt profiles (Beginner, Intermediate, Pre-Advanced).
 
-🧪 Verification & Media (Doc)
+## 🧪 Verification & Media (Doc)
 
 1. Oscilloscope Signal Integrity: Verified 10 kHz PWM period ($100\ \mu\text{s}$) and duty-cycle linearity across 0%–100% throttle inputs on a UNI-T UTD2102CEX 100MHz Digital Storage Oscilloscope.
 2. Closed-Loop Rig Testing: Validated wireless differential thrust, IMU tilt response, and fail-safe shutdown on a dual-propeller test rig.
